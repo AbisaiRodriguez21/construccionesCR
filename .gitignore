@@ -1,0 +1,23 @@
+# Dependencias (se regeneran con "composer install")
+vendor/
+
+# Configuración local (credenciales, URLs de cada máquina)
+.env
+
+# Archivos generados en tiempo de ejecución
+writable/cache/*
+writable/logs/*
+writable/session/*
+writable/uploads/*
+writable/debugbar/*
+!writable/cache/index.html
+!writable/logs/index.html
+!writable/session/index.html
+!writable/uploads/index.html
+
+# Dependencias de Node (se regeneran con "npm install")
+node_modules/
+
+# Sistema operativo / editor
+.DS_Store
+Thumbs.db
