@@ -39,6 +39,12 @@ $routes->setAutoRoute(true);
 $routes->get('/login', 'Auth::index', ['filter' => 'noauth']);
 $routes->post('/loginCheck', 'Auth::loginCheck');
 
+// API publica (consumida por el frontend Nuxt)
+$routes->group('api', ['filter' => 'cors'], function ($routes) {
+    $routes->get('services', 'Api\Services::index');
+    $routes->post('requests', 'Api\Requests::create', ['filter' => 'honeypot']);
+});
+
 // Filter on route group
 $routes->group('', ['filter'=>'auth'], function ($routes){
     $routes->get('/logout', 'Auth::logout');
